@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CyronBlox – Script Vault</title>
+<style>
+:root{--bg:#f6f7f9;--sf:#fff;--sf2:#eef0f4;--tx:#12151c;--mu:#5f6779;--bd:#dde1e8;--ac:#2dd4bf;--ok:#16a34a;--er:#e11d48;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0e12;--sf:#14171d;--sf2:#1b1f27;--tx:#e8eaf0;--mu:#8b93a7;--bd:#262b36;--ok:#4ade80;--er:#fb7185;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c0e12;--sf:#14171d;--sf2:#1b1f27;--tx:#e8eaf0;--mu:#8b93a7;--bd:#262b36;--ok:#4ade80;--er:#fb7185;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+button,input,textarea,select{font:inherit;color:inherit}[hidden]{display:none!important}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+nav .wrap{display:flex;align-items:center;gap:8px;height:58px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;cursor:pointer}
+.logo i{width:26px;height:26px;border-radius:7px;border:2px solid var(--ac);display:inline-flex;align-items:center;justify-content:center;font-style:normal;color:var(--ac);font-size:14px}
+.sp{flex:1}
+.pill{font-size:12px;padding:5px 11px;border-radius:99px;border:1px solid var(--bd);color:var(--mu);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.pill.ok{color:var(--ok);border-color:var(--ok)}
+.btn{cursor:pointer;border-radius:9px;padding:9px 15px;font-weight:600;background:transparent;border:1px solid var(--ac);color:var(--ac)}
+.btn.pri{background:var(--ac);color:#06201c;border-color:var(--ac)}
+.btn.gh{border-color:var(--bd);color:var(--tx);background:var(--sf2)}
+.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:8px}.btn.dng{color:var(--er);border-color:var(--er)}
+.ham{width:40px;height:40px;padding:0;font-size:21px;line-height:1}
+.hero{padding:34px 0 4px}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:0 0 8px;letter-spacing:-.035em;font-weight:800}
+.hero p{color:var(--mu);margin:0 0 12px}
+.badge{display:inline-block;font-size:12px;color:var(--mu);border:1px dashed var(--bd);border-radius:6px;padding:3px 10px}
+.sbar{display:flex;gap:8px;align-items:center;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:6px 6px 6px 14px;margin-top:18px}
+.sbar:focus-within{border-color:var(--ac)}
+.sbar input{flex:1;min-width:0;border:0;background:transparent;outline:0;font-size:16px;padding:8px 0}
+.strict{display:flex;gap:10px;align-items:center;margin:12px 0 0;font-size:14px;font-weight:600}
+.strict small{display:block;font-weight:400;color:var(--mu);font-size:12px}
+.tg{appearance:none;-webkit-appearance:none;width:44px;height:25px;border-radius:99px;background:var(--sf2);border:1px solid var(--bd);position:relative;cursor:pointer;flex:none;margin:0}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:var(--mu);transition:.2s}
+.tg:checked{background:var(--ac);border-color:var(--ac)}.tg:checked::after{left:21px;background:#fff}
+.fp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+select{padding:9px 10px;border-radius:9px;border:1px solid var(--bd);background:var(--sf);outline:0;font-size:14px;width:100%}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 0;padding:14px 16px;border:1px solid var(--bd);border-radius:12px;background:var(--sf)}
+.cta b{display:block}.cta span{color:var(--mu);font-size:13px}
+.live{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mu);font-size:13px}
+.live b{color:var(--tx);margin-right:4px}
+.rh{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 10px}.rh h2{margin:0;font-size:19px}.rh span{color:var(--mu);font-size:13px}
+.lst{display:flex;flex-direction:column;gap:8px;padding-bottom:50px}
+.it{display:flex;align-items:center;gap:12px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:12px;cursor:pointer;transition:border-color .15s}
+.it:hover,.tile:hover{border-color:var(--ac)}
+.th{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#fff;flex:none}
+body.compact .th{width:34px;height:34px;font-size:15px}body.compact .it{padding:8px 10px}
+.rb{flex:1;min-width:0}.rb h3{margin:0;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g{margin:0;color:var(--mu);font-size:12px}
+.ex{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.sym{width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;flex:none}
+.empty{text-align:center;color:var(--mu);padding:50px 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;padding-bottom:50px}
+.tile{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.tile .sym{width:34px;height:34px;font-size:16px;border-radius:9px}.tile small{color:var(--mu)}
+.pg{padding-top:16px;padding-bottom:50px}
+.back{display:inline-block;color:var(--mu);cursor:pointer;margin-bottom:12px;font-size:14px}.back:hover{color:var(--ac)}
+.two{display:grid;gap:14px}@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) 280px;align-items:start}}
+.pn{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+.pn h2{margin:0 0 8px;font-size:12px;color:var(--mu);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.pg h1{margin:0 0 6px;font-size:clamp(24px,5vw,32px);line-height:1.15;letter-spacing:-.02em;word-break:break-word}
+.desc{white-space:pre-wrap;word-break:break-word;margin:0}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.ph h2{margin:0}
+.who{display:flex;gap:12px;align-items:center;cursor:pointer}.who:hover b{color:var(--ac)}
+.av{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:17px;flex:none}
+.kv{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:7px 0;border-bottom:1px solid var(--bd)}.kv:last-child{border:0}.kv span{color:var(--mu)}
+.chps{display:flex;flex-wrap:wrap;gap:6px}.chp{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--bd);border-radius:99px;padding:3px 10px 3px 4px;font-size:13px}
+.note{font-size:12px;color:var(--mu);margin:8px 0 0}
+.uh{display:flex;gap:14px;align-items:center}.uh h1{margin:0}
+.scrim{position:fixed;inset:0;background:rgba(5,6,16,.6);z-index:59;display:none}.scrim.open{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(88vw,330px);background:var(--bg);border-left:1px solid var(--bd);transform:translateX(100%);transition:transform .25s;z-index:60;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));overflow:auto}
+.drawer.open{transform:none}.dh{display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:700;margin-bottom:14px}
+.acc{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:12px;font-size:13px;color:var(--mu);margin-bottom:12px}.acc b{color:var(--tx);display:block;font-size:15px}
+.mi{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:transparent;border:0;padding:12px 14px;border-radius:10px;cursor:pointer;font-size:16px;color:var(--mu)}
+.mi.on,.mi:hover{background:var(--sf2);color:var(--ac)}.mi span{width:22px;text-align:center}
+.dm{display:flex;align-items:center;gap:12px;padding:16px 14px;border-top:1px solid var(--bd);margin-top:10px;color:var(--mu)}
+.modal{position:fixed;inset:0;background:rgba(5,6,16,.65);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:70}
+.modal.open{display:flex}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:16px;width:100%;max-width:540px;max-height:92vh;overflow:auto;padding:20px}
+.box h2{margin:0 0 4px}
+label{display:block;font-size:13px;color:var(--mu);margin:14px 0 5px}
+.box input[type=text],.box textarea{width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--bd);background:var(--bg);outline:0}
+.box input:focus,.box textarea:focus,select:focus{border-color:var(--ac)}
+textarea{min-height:120px;font:13px/1.5 ui-monospace,Consolas,monospace;resize:vertical}
+pre{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow:auto;font:13px/1.5 ui-monospace,Consolas,monospace;margin:0;max-height:50vh;white-space:pre-wrap;word-break:break-all}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.warn{background:color-mix(in srgb,var(--er) 12%,transparent);border:1px solid var(--er);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:12px}
+.cbx{position:relative}.list{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--sf);border:1px solid var(--bd);border-radius:10px;z-index:5;max-height:240px;overflow:auto;display:none;box-shadow:0 14px 40px -12px rgba(0,0,0,.5)}
+.list.open{display:block}.list div{padding:10px 12px;cursor:pointer;font-size:14px}.list div:hover{background:var(--sf2)}
+.exp{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--bd);background:var(--bg);border-radius:99px;padding:5px 12px 5px 6px;cursor:pointer;font-size:13px;color:var(--mu);display:inline-flex;gap:6px;align-items:center}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#06201c}
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd)}
+.set select{width:auto}.sw{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer}.sw.on{border-color:var(--tx)}
+.r{display:flex;align-items:center;gap:8px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;transition:.25s;z-index:99;pointer-events:none;font-size:14px;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+footer{border-top:1px solid var(--bd);color:var(--mu);font-size:13px;padding:22px 0;text-align:center}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="logo" data-nav="home" data-reset><i>c</i>CyronBlox</div><div class="sp"></div><span class="pill" id="acct">Not signed in</span><button class="btn pri sm" id="pubBtn">Upload</button><button class="btn gh ham" id="hamBtn" aria-label="Menu">☰</button></div></nav>
+
+<div id="vHome">
+<header class="hero"><div class="wrap">
+<h1>Scripts, sorted.</h1>
+<p id="heroP">Search the vault by game, script or executor.</p>
+<span class="badge">Community-submitted · read before you run</span>
+<div class="sbar"><span style="color:var(--mu)">⌕</span><input id="q" type="search" placeholder="Try “Simulator”" autocomplete="off"><button class="btn gh sm" id="fBtn" aria-label="Filters">Filters</button><button class="btn pri sm" id="sBtn">Search</button></div>
+<div class="fp" id="fp" hidden><select id="fGm" aria-label="Game"></select><select id="fEx" aria-label="Executor"></select><select id="fSo" aria-label="Sort"><option value="new">Latest first</option><option value="az">A–Z</option></select></div>
+<label class="strict"><input type="checkbox" class="tg" id="strict"><span>Strict search<small>Match the exact input</small></span></label>
+</div></header>
+<main class="wrap">
+<div class="cta"><div><b>Got a script?</b><span>Publish it in under a minute.</span></div><button class="btn pri" id="ctaBtn">＋ Upload</button></div>
+<div class="live"><span><b id="hN">0</b>scripts</span><span><b id="hG">0</b>games</span><span><b id="hE">0</b>executors</span><span><b id="hP">0</b>publishers</span></div>
+<div class="rh"><h2 id="resH">Latest scripts</h2><span id="resC"></span></div>
+<div class="lst" id="grid"></div>
+</main>
+</div>
+
+<main class="wrap" id="vTiles" hidden><div class="rh"><h2 id="tH"></h2></div><div class="tiles" id="tiles"></div></main>
+<div id="vScript" hidden></div>
+<div id="vUser" hidden></div>
+<footer><div class="wrap">CyronBlox · community-submitted scripts are untrusted. Read what a loadstring loads before you run it.</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer"><div class="dh">Menu<button class="btn gh sm" id="dClose">✕</button></div>
+<div class="acc" id="dAcc"></div>
+<button class="mi" data-nav="home" data-reset><span>⌂</span>Home</button>
+<button class="mi" data-act="upload"><span>⇪</span>Upload</button>
+<button class="mi" data-nav="executors"><span>▤</span>Executors</button>
+<button class="mi" data-nav="games"><span>◎</span>Games</button>
+<button class="mi" data-nav="mine"><span>☆</span>My scripts</button>
+<button class="mi" data-act="settings"><span>⚙</span>Settings</button>
+<label class="dm"><input type="checkbox" class="tg" id="dMode">Dark mode</label>
+</aside>
+
+<div class="modal" id="mPub"><div class="box">
+<h2>Publish a script</h2><div id="gate" class="warn" hidden></div>
+<label>Script name</label><input type="text" id="fN" maxlength="80" placeholder="Script name">
+<label>Game</label><div class="cbx"><input type="text" id="fG" maxlength="60" placeholder="Start typing a game…" autocomplete="off"><div class="list" id="gList"></div></div>
+<label>Description <span style="opacity:.7">(optional)</span></label><textarea id="fD" maxlength="600" style="min-height:80px;font:14px/1.5 inherit" placeholder="What does it do? Which games does it support?"></textarea>
+<label>Loadstring</label><textarea id="fC" spellcheck="false" placeholder="Put loadstring here"></textarea>
+<label>Executable in</label><div class="exp" id="exBox"></div>
+<div class="r" style="margin-top:8px"><input type="text" id="fX" maxlength="24" placeholder="Other executor…" style="flex:1;padding:8px 10px;border-radius:9px;border:1px solid var(--bd);background:var(--bg);outline:0"><button class="btn sm" id="xAdd">Add</button></div>
+<div class="acts"><button class="btn gh" id="pCancel">Cancel</button><button class="btn pri" id="pGo">Publish</button></div>
+</div></div>
+<div class="modal" id="mSet"><div class="box">
+<h2>Settings</h2>
+<div class="set"><span>Theme</span><select id="sTheme"><option value="system">System</option><option value="dark">Dark</option><option value="light">Light</option></select></div>
+<div class="set"><span>Accent</span><div class="r" id="sAcc"></div></div>
+<div class="set"><span>Compact rows</span><input type="checkbox" class="tg" id="sDen"></div>
+<div class="set"><span>Default sort</span><select id="sSort"><option value="new">Latest</option><option value="az">A–Z</option></select></div>
+<div class="set"><span>Saved executors<br><small style="color:var(--mu)" id="sEx"></small></span><button class="btn sm dng" id="sClr">Reset</button></div>
+<div class="acts"><button class="btn pri" id="sDone">Done</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const DAY=864e5,ACC=['#2dd4bf','#f59e0b','#fb7185','#60a5fa','#a3e635'];
+/* Suggestion lists only: not a live Roblox search, and never a claim a script works in a game. */
+const EX0=['Delta','Fluxus','Wave','Solara','Xeno','Codex','Arceus X'];
+const GAMES=['Universal','Adopt Me!','Arsenal','Bad Business','Bee Swarm Simulator','Blade Ball','Blox Fruits','Brookhaven RP','Build A Boat For Treasure','CNA Simulator','Da Hood','Dead Rails','Doors','Fisch','Flee the Facility','Forsaken','Grow a Garden','Jailbreak','King Legacy','MeepCity','Murder Mystery 2','Natural Disaster Survival','Pet Simulator 99','Phantom Forces','Piggy','Rivals','Slap Battles','The Strongest Battlegrounds','Tower of Hell'];
+let cfg=Object.assign({theme:'dark',acc:ACC[0],compact:false,sort:'new',extra:[]},ld('cb2_cfg',{}));
+let remote=[],names={},myId=null,myName='',dbRef=null,userNs=null,selEx=new Set(),canWrite=null,gotSnap=false,loadMsg='Loading the vault…';
+const S={q:'',game:'All',sort:cfg.sort,ex:'All',strict:false,mine:false};
+const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
+const sym=n=>'<span class="sym" title="'+esc(n)+'" style="background:hsl('+hue(n)+' 55% 40%)">'+esc(n.charAt(0).toUpperCase())+'</span>';
+const av=n=>'<span class="av" style="background:hsl('+hue(n)+' 55% 40%)">'+esc(n.charAt(0).toUpperCase())+'</span>';
+const ago=t=>{const d=Math.floor((Date.now()-t)/DAY);return d<1?'today':d===1?'1 day ago':d<30?d+' days ago':Math.floor(d/30)+' mo ago'};
+const norm=(id,o)=>({id:String(id),name:String(o.name||'Untitled').slice(0,80),game:String(o.game||'Universal').slice(0,60),desc:String(o.desc||'').slice(0,600),code:String(o.code||'').slice(0,20000),ex:Array.isArray(o.ex)?o.ex.slice(0,12).map(e=>String(e).slice(0,24)):[],uid:o.uid?String(o.uid):'',ts:Number(o.ts)||0});
+const allEx=()=>[...new Set([...EX0,...cfg.extra,...remote.flatMap(x=>x.ex)])];
+const slug=s=>String(s).replace(/[^A-Za-z0-9]/g,'-');
+const uname=u=>u===myId?(myName||'You'):(names[u]||'Member');
+const who=x=>x.uid&&x.uid===myId?'you':(names[x.uid]||'member');
+const find=id=>remote.find(x=>x.id===id);
+const isDark=()=>cfg.theme==='dark'||(cfg.theme==='system'&&matchMedia('(prefers-color-scheme:dark)').matches);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast('Copied');return}catch(e){}
+ const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Copied')}catch(e){toast('Copy failed – select it manually')}a.remove()}
+function applyCfg(){const r=document.documentElement;cfg.theme==='system'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',cfg.theme);r.style.setProperty('--ac',cfg.acc);document.body.classList.toggle('compact',!!cfg.compact);$('#dMode').checked=isDark();sv('cb2_cfg',cfg)}
+const match=x=>{const q=S.q.trim().toLowerCase();if(!q)return true;
+ if(S.strict)return (x.name+' | '+x.game).toLowerCase().includes(q);
+ const h=(x.name+' '+x.game+' '+x.desc+' '+x.ex.join(' ')).toLowerCase();return q.split(/\s+/).every(t=>h.includes(t))};
+/* routing: plain #name hashes only */
+const cur=()=>{try{return decodeURIComponent(location.hash.slice(1))||'home'}catch(e){return 'home'}};
+function route(){const h=cur();
+ if(/^s-[A-Za-z0-9-]+$/.test(h))return {v:'script',k:h.slice(2)};
+ if(/^u-[A-Za-z0-9-]+$/.test(h))return {v:'user',k:h.slice(2)};
+ return {v:['executors','games','mine'].includes(h)?h:'home'}}
+function nav(h){if(h===cur()){draw();scrollTo(0,0)}else location.hash=h}
+addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
+function draw(){const r=route();S.mine=r.v==='mine';const home=r.v==='home'||r.v==='mine';
+ $('#vHome').hidden=!home;$('#vTiles').hidden=!(r.v==='executors'||r.v==='games');$('#vScript').hidden=r.v!=='script';$('#vUser').hidden=r.v!=='user';
+ document.querySelectorAll('.mi[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===r.v));
+ if(home)renderHome();else if(r.v==='script')renderScript(r.k);else if(r.v==='user')renderUser(r.k);else renderTiles(r.v)}
+const it=x=>'<article class="it" data-nav="s-'+esc(slug(x.id))+'"><div class="th" style="background:hsl('+hue(x.game)+' 55% 40%)">'+esc(x.game.charAt(0).toUpperCase())+'</div><div class="rb"><h3>'+esc(x.name)+'</h3><p class="g">'+esc(x.game)+' · '+esc(who(x))+' · '+ago(x.ts)+'</p><div class="ex">'+(x.ex.length?x.ex.slice(0,6).map(sym).join(''):'<span class="g">Any executor</span>')+'</div></div><button class="btn pri sm" data-copy="'+esc(x.id)+'">Copy</button></article>';
+function renderHome(){
+ const games=[...new Set(remote.map(x=>x.game))],ex=allEx(),pubs=new Set(remote.map(x=>x.uid).filter(Boolean));
+ $('#hN').textContent=remote.length;$('#hG').textContent=games.length;$('#hE').textContent=new Set(remote.flatMap(x=>x.ex)).size;$('#hP').textContent=pubs.size;
+ $('#heroP').textContent=remote.length?'Search '+remote.length+' community script'+(remote.length>1?'s':'')+' across '+games.length+' game'+(games.length>1?'s':'')+'.':gotSnap?'The vault is empty. Be the first to publish a script.':'Search the vault by game, script or executor.';
+ $('#fGm').innerHTML='<option value="All">All games</option>'+games.map(g=>'<option'+(g===S.game?' selected':'')+'>'+esc(g)+'</option>').join('');
+ $('#fEx').innerHTML='<option value="All">All executors</option>'+ex.map(e=>'<option'+(e===S.ex?' selected':'')+'>'+esc(e)+'</option>').join('');
+ $('#fSo').value=S.sort;
+ const list=remote.filter(x=>(S.game==='All'||x.game===S.game)&&(S.ex==='All'||x.ex.includes(S.ex))&&(!S.mine||(myId&&x.uid===myId))&&match(x));
+ list.sort((a,b)=>S.sort==='az'?a.name.localeCompare(b.name):b.ts-a.ts);
+ $('#resH').textContent=S.mine?'My scripts':S.q.trim()?'Results for “'+S.q.trim()+'”':'Latest scripts';
+ $('#resC').textContent=list.length+' shown';
+ $('#grid').innerHTML=list.length?list.map(it).join(''):'<div class="empty">'+(S.mine&&!myId?'Sign in to see your scripts.':remote.length?(S.mine?'You haven’t published anything yet.':'No scripts match.'):gotSnap?'No scripts yet. Be the first to publish one.':loadMsg)+'</div>'}
+function renderTiles(v){const t=$('#tiles');
+ if(v==='executors'){$('#tH').textContent='Executors';t.innerHTML=allEx().map(e=>'<div class="tile" data-ex2="'+esc(e)+'">'+sym(e)+'<b>'+esc(e)+'</b><small>'+remote.filter(x=>x.ex.includes(e)).length+' scripts</small></div>').join('')}
+ else{$('#tH').textContent='Games';const m=new Map();remote.forEach(x=>m.set(x.game,(m.get(x.game)||0)+1));
+  t.innerHTML=m.size?[...m].map(([g,n])=>'<div class="tile" data-g2="'+esc(g)+'">'+sym(g)+'<b>'+esc(g)+'</b><small>'+n+' scripts</small></div>').join(''):'<div class="empty">No games yet.</div>'}}
+function renderScript(k){const el=$('#vScript'),x=remote.find(y=>slug(y.id)===k);
+ if(!x){el.innerHTML='<div class="wrap pg"><a class="back" data-nav="home">← All scripts</a><div class="empty">'+(gotSnap?'Script not found. It may have been deleted.':loadMsg)+'</div></div>';return}
+ const mine=!!x.uid&&x.uid===myId,pn=x.uid?uname(x.uid):'Member',more=remote.filter(y=>x.uid&&y.uid===x.uid&&y.id!==x.id).sort((a,b)=>b.ts-a.ts).slice(0,4);
+ el.innerHTML='<div class="wrap pg"><a class="back" data-nav="home">← All scripts</a><div class="two"><div><h1>'+esc(x.name)+'</h1><p class="g" style="margin-bottom:14px">'+esc(x.game)+' · '+ago(x.ts)+'</p>'
+  +'<section class="pn"><h2>About</h2><p class="desc">'+(x.desc?esc(x.desc):'<span class="g">No description provided.</span>')+'</p></section>'
+  +'<section class="pn"><div class="ph"><h2>Loadstring</h2><button class="btn pri sm" data-copy="'+esc(x.id)+'">Copy loadstring</button></div><pre id="sCode"></pre><p class="note">Community-submitted and unverified. Read it before you run it.</p></section></div>'
+  +'<aside>'+(x.uid?'<section class="pn"><h2>Publisher</h2><div class="who" data-nav="u-'+esc(slug(x.uid))+'">'+av(pn)+'<div><b>'+esc(pn)+'</b><div class="g">'+remote.filter(y=>y.uid===x.uid).length+' scripts</div></div></div></section>':'')
+  +'<section class="pn"><h2>Details</h2><div class="kv"><span>Game</span>'+esc(x.game)+'</div><div class="kv"><span>Posted</span>'+ago(x.ts)+'</div><div class="kv"><span>Size</span>'+x.code.length+' chars</div><div class="chps" style="margin-top:10px">'+(x.ex.length?x.ex.map(e=>'<span class="chp">'+sym(e)+esc(e)+'</span>').join(''):'<span class="g">Any executor</span>')+'</div></section>'
+  +(mine?'<button class="btn dng" style="width:100%" data-del="'+esc(x.id)+'">Delete this script</button>':'')+'</aside></div>'
+  +(more.length?'<div class="rh"><h2>More from '+esc(pn)+'</h2></div><div class="lst" style="padding-bottom:0">'+more.map(it).join('')+'</div>':'')+'</div>';
+ $('#sCode').textContent=x.code}
+function renderUser(k){const el=$('#vUser'),f=remote.find(y=>y.uid&&slug(y.uid)===k),uid=f?f.uid:(myId&&slug(myId)===k?myId:'');
+ const list=uid?remote.filter(y=>y.uid===uid).sort((a,b)=>b.ts-a.ts):[];
+ el.innerHTML='<div class="wrap pg"><a class="back" data-nav="home">← All scripts</a>'+(uid?'<div class="pn uh">'+av(uname(uid))+'<div><h1>'+esc(uname(uid))+'</h1><span class="g">'+list.length+' script'+(list.length===1?'':'s')+'</span></div></div><div class="lst" style="padding-bottom:0">'+(list.length?list.map(it).join(''):'<div class="empty">Nothing published yet.</div>')+'</div>':'<div class="empty">'+(gotSnap?'Publisher not found.':loadMsg)+'</div>')+'</div>'}
+async function delScript(id){if(!dbRef||!confirm('Delete this script?'))return;try{await dbRef.collection('scripts').doc(id).delete();toast('Deleted');nav('home')}catch(e){toast('Could not delete')}}
+/* one click handler for everything tappable */
+document.addEventListener('click',e=>{const T=e.target;let a;
+ if(!T.closest('.cbx'))$('#gList').classList.remove('open');
+ if(a=T.closest('[data-copy]')){const x=find(a.dataset.copy);if(x)copy(x.code);return}
+ if(a=T.closest('[data-del]'))return delScript(a.dataset.del);
+ if(a=T.closest('[data-pick]')){$('#fG').value=a.dataset.pick;$('#gList').classList.remove('open');return}
+ if(a=T.closest('[data-ex2]')){S.ex=a.dataset.ex2;S.game='All';return nav('home')}
+ if(a=T.closest('[data-g2]')){S.game=a.dataset.g2;S.ex='All';return nav('home')}
+ if(a=T.closest('[data-nav]')){closeDrawer();if(a.hasAttribute('data-reset')){S.game='All';S.ex='All';S.q='';$('#q').value=''}return nav(a.dataset.nav)}
+ if(a=T.closest('[data-act]')){closeDrawer();return a.dataset.act==='upload'?openPub():openSet()}});
+/* search + filters */
+$('#q').addEventListener('input',e=>{S.q=e.target.value;draw()});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')$('#sBtn').click()});
+$('#sBtn').onclick=()=>{$('#q').blur();draw();$('#resH').scrollIntoView({behavior:'smooth'})};
+$('#fBtn').onclick=()=>{$('#fp').hidden=!$('#fp').hidden};
+$('#strict').onchange=e=>{S.strict=e.target.checked;draw()};
+$('#fGm').onchange=e=>{S.game=e.target.value;draw()};$('#fEx').onchange=e=>{S.ex=e.target.value;draw()};$('#fSo').onchange=e=>{S.sort=e.target.value;draw()};
+/* drawer */
+function openDrawer(){$('#drawer').classList.add('open');$('#scrim').classList.add('open')}
+function closeDrawer(){$('#drawer').classList.remove('open');$('#scrim').classList.remove('open')}
+$('#hamBtn').onclick=openDrawer;$('#dClose').onclick=closeDrawer;$('#scrim').onclick=closeDrawer;
+$('#dMode').onchange=e=>{cfg.theme=e.target.checked?'dark':'light';applyCfg()};
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+/* publish */
+function exChips(){$('#exBox').innerHTML=allEx().map(e=>'<button type="button" class="chip'+(selEx.has(e)?' on':'')+'" data-ex="'+esc(e)+'">'+sym(e)+esc(e)+'</button>').join('')}
+$('#exBox').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;const n=b.dataset.ex;selEx.has(n)?selEx.delete(n):selEx.add(n);exChips()});
+$('#xAdd').onclick=()=>{const v=$('#fX').value.trim();if(!v)return;if(!cfg.extra.includes(v)&&!EX0.includes(v))cfg.extra.push(v);selEx.add(v);$('#fX').value='';applyCfg();exChips()};
+function gameSug(q){q=q.toLowerCase();const seen=new Set(),out=[];
+ for(const n of [...remote.map(x=>x.game),...GAMES]){const k=n.toLowerCase();if(seen.has(k)||(q&&!k.includes(q)))continue;seen.add(k);out.push(n)}return out.slice(0,8)}
+function showGames(){const q=$('#fG').value.trim(),l=$('#gList'),ms=gameSug(q);
+ l.innerHTML=ms.map(n=>'<div data-pick="'+esc(n)+'">'+esc(n)+'</div>').join('')+(q&&!ms.some(n=>n.toLowerCase()===q.toLowerCase())?'<div data-pick="'+esc(q)+'">+ Use “'+esc(q)+'” as a new game</div>':'');
+ l.classList.toggle('open',!!l.innerHTML)}
+$('#fG').addEventListener('input',showGames);$('#fG').addEventListener('focus',showGames);
+function gate(){const ok=!!(dbRef&&myId)&&canWrite!==false,g=$('#gate');g.hidden=ok;$('#pGo').disabled=!ok;
+ if(!ok)g.textContent=!dbRef?'Publishing is unavailable here because shared storage is not connected.':!myId?'Sign in to your account to publish scripts. Browsing and copying stay open to everyone.':'Your access level is view-only: you can browse and copy scripts, but not publish.'}
+function openPub(){exChips();gate();$('#mPub').classList.add('open')}
+$('#pubBtn').onclick=openPub;$('#ctaBtn').onclick=openPub;$('#pCancel').onclick=()=>$('#mPub').classList.remove('open');
+$('#pGo').onclick=async()=>{
+ if(!(dbRef&&myId)||canWrite===false)return gate();
+ const name=$('#fN').value.trim(),game=$('#fG').value.trim(),desc=$('#fD').value.trim(),code=$('#fC').value.trim();
+ if(name.length<3)return toast('Add a script name (3+ characters)');
+ if(!game)return toast('Pick or type a game');
+ if(!code)return toast('Put your loadstring in the box');
+ if(code.length>20000)return toast('Too long (20,000 character limit)');
+ $('#pGo').disabled=true;
+ try{const ref=await dbRef.collection('scripts').add({name,game,desc,code,ex:[...selEx],uid:myId,ts:Date.now()});
+  ['fN','fG','fD','fC'].forEach(i=>$('#'+i).value='');selEx=new Set();$('#mPub').classList.remove('open');toast('Published!');nav('s-'+slug(ref.id))}
+ catch(e){toast('Publish failed – you may not have permission to write here')}
+ $('#pGo').disabled=false;gate()};
+/* settings */
+function openSet(){$('#sTheme').value=cfg.theme;$('#sDen').checked=!!cfg.compact;$('#sSort').value=cfg.sort;
+ $('#sAcc').innerHTML=ACC.map(c=>'<span class="sw'+(c===cfg.acc?' on':'')+'" data-c="'+c+'" style="background:'+c+'"></span>').join('');
+ $('#sEx').textContent=cfg.extra.length?cfg.extra.join(', '):'none added';$('#mSet').classList.add('open')}
+$('#sTheme').onchange=e=>{cfg.theme=e.target.value;applyCfg()};
+$('#sDen').onchange=e=>{cfg.compact=e.target.checked;applyCfg()};
+$('#sSort').onchange=e=>{cfg.sort=e.target.value;S.sort=cfg.sort;applyCfg();draw()};
+$('#sAcc').addEventListener('click',e=>{const s=e.target.closest('[data-c]');if(!s)return;cfg.acc=s.dataset.c;applyCfg();document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===s))});
+$('#sClr').onclick=()=>{cfg.extra=[];applyCfg();$('#sEx').textContent='none added';draw()};
+$('#sDone').onclick=()=>$('#mSet').classList.remove('open');
+function acctUI(){const a=$('#acct');a.textContent=myId?(myName||'Signed in'):'Not signed in';a.classList.toggle('ok',!!myId);
+ $('#dAcc').innerHTML=myId?'<b>'+esc(myName||'Signed in')+'</b>'+(canWrite===false?'View-only: you can browse and copy.':'You can publish scripts.'):'<b>Not signed in</b>Sign in to your account to publish. Browsing and copying are open to everyone.'}
+$('#acct').onclick=()=>toast(myId?'Signed in':'Sign in to your account to publish');
+function loadNames(){if(!userNs)return;const ids=[...new Set(remote.map(x=>x.uid).filter(Boolean))].filter(i=>!(i in names));if(!ids.length)return;
+ userNs.profiles(ids).then(p=>{ids.forEach(i=>{names[i]=(p&&p[i]&&p[i].name)||''});draw()}).catch(()=>{})}
+applyCfg();acctUI();draw();
+(async()=>{try{
+ if(!window.claude||!claude.use){loadMsg='Sign in to load the vault.';draw();return}
+ const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+ userNs=user;
+ if(user){try{myId=await user.id();const me=await user.me();myName=(me&&me.name)||'';canWrite=await user.can('data.write')}catch(e){}}
+ acctUI();
+ if(!db){loadMsg='Sign in to load the vault.';draw();return}
+ dbRef=db;draw();
+ const slow=setTimeout(()=>{if(!gotSnap){loadMsg='The vault cannot be reached yet. Still trying…';draw()}},10000);
+ db.collection('scripts').limit(300).onSnapshot(s=>{clearTimeout(slow);gotSnap=true;remote=s.docs.filter(d=>d.exists).map(d=>norm(d.id,d.data()));draw();loadNames()},()=>{clearTimeout(slow);dbRef=null;loadMsg='The vault could not be loaded.';draw()});
+}catch(e){loadMsg='The vault could not be loaded.';draw()}})();
+</script>
+</body>
+</html>
